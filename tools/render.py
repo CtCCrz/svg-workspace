@@ -54,8 +54,9 @@ def main():
     out = args.out or os.path.splitext(args.svg)[0] + ".png"
 
     cmd = [resvg]
-    fonts = sorted(glob.glob(os.path.join(ROOT, "fonts", "*.ttf")) +
-                   glob.glob(os.path.join(ROOT, "fonts", "*.otf")))
+    fonts = sorted(set(glob.glob(os.path.join(ROOT, "fonts", "**", "*.ttf"), recursive=True) +
+                       glob.glob(os.path.join(ROOT, "fonts", "**", "*.otf"), recursive=True) +
+                       glob.glob(os.path.join(ROOT, "fonts", "**", "*.ttc"), recursive=True)))
     for fnt in fonts:
         cmd += ["--use-font-file", fnt]
     if fonts:

@@ -1,5 +1,6 @@
 tools/bin/
-fonts/*.ttf
-fonts/*.otf
-projects/*/out/
+fonts/**
+!fonts/.gitkeep
+projects/**
+!projects/.gitkeep
 tests/*.png

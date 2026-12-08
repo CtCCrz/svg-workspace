@@ -1,4 +1,4 @@
-# svg-workspace
+# image-workspace
 
 SVG を正（マスター）とする、Web／SNS 用画像の制作ワークスペース。
 AI エージェントと管理者（Illustrator が使える人間）が、同じファイルを往復して編集できることを目的に設計した。
@@ -11,16 +11,17 @@ AI エージェントと管理者（Illustrator が使える人間）が、同�
 - **テキストは `<text>` のまま保持**：アウトライン化すると両側とも編集できなくなる。フォントは同梱フォントのみを使う
 - **キャンバス＝書き出し px**：SVG の 1 unit = 1px。viewBox と width/height を一致させ、書き出しは寸法ぴったりを機械確認する
 - **レンダラは resvg**：単体バイナリで SVG→PNG を高速・正確に出力する。`tools/setup.sh` で `tools/bin/` へ取得する（OS には何も入れない）
-- **フォントは同梱**：実行環境にデザインフォントがある前提にしない。`tools/setup.sh` が `fonts/` へ取得する（Noto Sans JP 可変フォント。OFL ライセンス）
+- **フォントはローカル専用**：実行環境にデザインフォントがある前提にしない。フォントは `fonts/` に置く（サブフォルダ可）が、ライセンスと容量の都合で **Git には絶対に入れない**（.gitignore で遮断済み）。既定フォントは Noto Sans JP（`tools/setup.sh` が取得、OFL ライセンス）
+- **成果物も Git 管理外**：案件の SVG・素材・書き出し物は `projects/` で作り、使う時だけ利用先へ持ち出す。このリポジトリに残すのはテンプレート・ツール・ドキュメントだけとし、**リポジトリ自体はいつ公開しても問題ない状態**を保つ
 - **細かい文字組みは対象外**：ピンのような固定レイアウト（大きな見出し＋写真＋ロゴ）が前提。SVG の弱点である自動折り返しの弱さは、この用途では実害が小さい
 
 ## 構成
 
 ```text
-svg-workspace/
+image-workspace/
 ├── README.md        # 本書
 ├── RULES.md         # 制作・往復ルール（エージェント向け）
-├── fonts/           # 同梱フォント（setup で取得、Git 管理外）
+├── fonts/           # フォント置き場（Git 管理外・ローカル専用、サブフォルダ可）
 ├── tools/
 │   ├── setup.sh     # resvg とフォントの取得（Linux x86_64）
 │   └── render.py    # SVG→PNG 書き出し＋寸法検証 CLI
@@ -32,7 +33,7 @@ svg-workspace/
 │   └── devto-1000x420.svg     # Dev.to カバー
 ├── tests/
 │   └── illustrator-roundtrip.svg  # Illustrator 往復テスト用
-└── projects/        # 案件置き場（1案件=1フォルダ）
+└── projects/        # 案件置き場（Git 管理外。成果物はここで作り、使う時だけ持ち出す）
 ```
 
 ## 使い方
@@ -50,7 +51,7 @@ python3 tools/render.py templates/pin-1000x1500.svg --out out.png
 # 出力の実寸（px）を検証し、期待サイズと一致すれば PASS を表示する
 ```
 
-案件の始め方：`projects/<案件名>/` を作り、テンプレートをコピーして編集する。素材画像は案件フォルダ内の `assets/` に置き、SVG から相対参照する。
+案件の始め方：`projects/<案件名>/` を作り、テンプレートをコピーして編集する。素材画像は案件フォルダ内の `assets/` に置き、SVG から相対参照する。`projects/` の中身は Git 管理外なので、完成した SVG を継続利用する場合は利用先（対象のリポジトリ等）へ持ち出してそちらで管理する。
 
 ## Illustrator 往復の手順と確認事項
 
