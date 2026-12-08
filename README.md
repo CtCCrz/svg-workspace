@@ -1,4 +1,4 @@
-# image-workspace
+# svg-workspace
 
 SVG を正（マスター）とする、Web／SNS 用画像の制作ワークスペース。
 AI エージェントと管理者（Illustrator が使える人間）が、同じファイルを往復して編集できることを目的に設計した。
@@ -17,7 +17,7 @@ AI エージェントと管理者（Illustrator が使える人間）が、同�
 ## 構成
 
 ```text
-image-workspace/
+svg-workspace/
 ├── README.md        # 本書
 ├── RULES.md         # 制作・往復ルール（エージェント向け）
 ├── fonts/           # 同梱フォント（setup で取得、Git 管理外）
