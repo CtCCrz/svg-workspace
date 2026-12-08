@@ -32,12 +32,16 @@ def svg_canvas_size(path):
     with open(path, encoding="utf-8") as f:
         head = f.read(4096)
     m = re.search(r'<svg[^>]*\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"', head)
-    if not m:
-        m = re.search(r'<svg[^>]*\bheight="([\d.]+)"[^>]*\bwidth="([\d.]+)"', head)
-        if m:
-            return (round(float(m.group(2))), round(float(m.group(1))))
-        return None
-    return (round(float(m.group(1))), round(float(m.group(2))))
+    if m:
+        return (round(float(m.group(1))), round(float(m.group(2))))
+    m = re.search(r'<svg[^>]*\bheight="([\d.]+)"[^>]*\bwidth="([\d.]+)"', head)
+    if m:
+        return (round(float(m.group(2))), round(float(m.group(1))))
+    # Illustrator exports often omit width/height; fall back to viewBox.
+    m = re.search(r'<svg[^>]*\bviewBox="([\d.\-]+)\s+([\d.\-]+)\s+([\d.]+)\s+([\d.]+)"', head)
+    if m:
+        return (round(float(m.group(3))), round(float(m.group(4))))
+    return None
 
 
 def main():
