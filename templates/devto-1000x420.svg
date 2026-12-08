@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+  <g id="bg">
+    <rect width="1000" height="420" fill="#14213d"/>
+  </g>
+  <g id="title">
+    <text x="500" y="195" text-anchor="middle" font-family="Noto Sans JP" font-size="64" font-weight="700" fill="#ffffff">Article Title Goes Here</text>
+  </g>
+  <g id="subtitle">
+    <text x="500" y="265" text-anchor="middle" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e5e5e5">Subtitle goes here</text>
+  </g>
+  <g id="brand">
+    <text x="500" y="355" text-anchor="middle" font-family="Noto Sans JP" font-size="30" font-weight="700" fill="#fca311">Brand</text>
+  </g>
+</svg>

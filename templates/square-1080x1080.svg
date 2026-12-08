@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <g id="bg">
+    <rect width="1080" height="1080" fill="#14213d"/>
+  </g>
+  <g id="photo">
+    <!-- Replace this rect with <image href="assets/photo.jpg" .../> and a clip as needed -->
+    <rect x="60" y="60" width="960" height="520" rx="24" fill="#fca311"/>
+  </g>
+  <g id="title">
+    <text x="540" y="730" text-anchor="middle" font-family="Noto Sans JP" font-size="84" font-weight="700" fill="#ffffff">Title Line 1</text>
+    <text x="540" y="832" text-anchor="middle" font-family="Noto Sans JP" font-size="84" font-weight="700" fill="#ffffff">Title Line 2</text>
+  </g>
+  <g id="brand">
+    <text x="540" y="990" text-anchor="middle" font-family="Noto Sans JP" font-size="38" font-weight="700" fill="#fca311">Brand</text>
+  </g>
+</svg>

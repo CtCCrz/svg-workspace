@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+  <!-- Illustrator round-trip test file.
+       Open in Illustrator, edit the title text and move the orange block,
+       then save as SVG WITHOUT converting text to outlines.
+       Return the saved SVG; we will render it and check that the text is
+       still <text> and the layer ids survived. -->
+  <g id="bg">
+    <rect width="1000" height="1500" fill="#14213d"/>
+  </g>
+  <g id="photo">
+    <rect x="60" y="60" width="880" height="700" rx="24" fill="#fca311"/>
+  </g>
+  <g id="title">
+    <text x="500" y="920" text-anchor="middle" font-family="Noto Sans JP" font-size="92" font-weight="700" fill="#ffffff">Round Trip</text>
+    <text x="500" y="1032" text-anchor="middle" font-family="Noto Sans JP" font-size="92" font-weight="700" fill="#ffffff">Test Title</text>
+  </g>
+  <g id="subtitle">
+    <text x="500" y="1150" text-anchor="middle" font-family="Noto Sans JP" font-size="44" font-weight="400" fill="#e5e5e5">Edit this text in Illustrator</text>
+  </g>
+  <g id="brand">
+    <text x="500" y="1400" text-anchor="middle" font-family="Noto Sans JP" font-size="40" font-weight="700" fill="#fca311">Brand</text>
+  </g>
+</svg>

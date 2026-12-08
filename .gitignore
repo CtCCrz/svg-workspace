@@ -1,0 +1,5 @@
+tools/bin/
+fonts/*.ttf
+fonts/*.otf
+projects/*/out/
+tests/*.png
